@@ -1,0 +1,13 @@
+path: vision/dataset
+train: images/train
+val: images/val
+names:
+  0: burning_socket
+  1: water_leakage
+  2: exposed_wiring
+  3: broken_furniture
+  4: broken_light
+  5: wifi_router_fault
+  6: geyser_fault
+  7: wall_seepage
+

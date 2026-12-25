@@ -1,0 +1,25 @@
+{
+  "trained_at": "2026-12-19T23:16:59.550651",
+  "base_model": "yolo11n.pt",
+  "output_model": "C:\\Study\\freshie\\GIKFix (2)\\GIKFix\\vision\\models\\gikfix_maintenance_yolo.pt",
+  "classes": [
+    "burning_socket",
+    "water_leakage",
+    "exposed_wiring",
+    "broken_furniture",
+    "broken_light",
+    "wifi_router_fault",
+    "geyser_fault",
+    "wall_seepage"
+  ],
+  "num_classes": 8,
+  "epochs": 14,
+  "imgsz": 256,
+  "samples_per_class": 30,
+  "metrics": {
+    "precision": 0.9789,
+    "recall": 1.0,
+    "mAP50": 1.0,
+    "mAP50_95": 0.945
+  }
+}

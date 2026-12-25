@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIKFix · Campus maintenance | CS325</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f7fc;color:#10284a;font:17px/1.55 "Segoe UI",sans-serif}main,header,footer{width:min(1140px,90%);margin:auto}header,.line{display:flex;align-items:center;justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #ccd6e4}strong{display:flex;align-items:center;font-size:23px;letter-spacing:-1px}img{width:44px;margin-right:10px}a{color:#1746b4;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}small,time{font: bold 13px Consolas,monospace;letter-spacing:1px;color:#1b52bf}h1,h2,h3,p{margin:0}h1{font-size:clamp(64px,9vw,112px);line-height:1.1;letter-spacing:-.075em}span{color:#ee641a}h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.15}p{color:#495f79;margin:12px 0}.hero{padding:52px 0 38px;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:5%}.hero p{font-size:20px}.screen{background:#0c2347;padding:clamp(14px,3vw,32px);border-radius:24px;color:white;box-shadow:0 18px 40px #102b551c}.screen small{color:#aecdfa}.screen .line{margin-bottom:19px}video{width:100%;border-radius:10px;display:block;aspect-ratio:16/9;background:white}.chapters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}button{font:inherit;font-size:14px;border:1px solid #456088;background:#183660;color:white;padding:7px 11px;border-radius:7px;cursor:pointer}button:hover,button:focus{background:#285acc}time{color:#ffac76;margin-right:6px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:32px 0 54px}article{border-top:2px solid #b5c7e3;padding-top:18px}h3{font-size:21px}section{margin-top:54px}footer{border-top:1px solid #bacbe3;padding:32px 0 55px}.team{font-weight:600;display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:12px} @media(max-width:760px){.hero,.grid{display:block}.hero{padding:30px 0 12px}.hero p{font-size:17px}.screen,article{margin-top:22px}.screen .line{font-size:14px}header a{font-size:15px}}
+</style>
+<header><strong><img src="mark.png" alt="">GIK<span>Fix</span></strong><a id="repo" href="https://github.com/SudaisKhan06/GIKFix-CS325">GitHub repository ↗</a></header>
+<main><div class="hero"><div><small>CS325 &nbsp; / &nbsp; SOFTWARE ENGINEERING</small><h1>GIK<span>Fix</span></h1></div>
+<div><h2>Campus maintenance at GIKI</h2><p>Students and staff can report a fault, try a suggested fix and track the repair. GIKFix routes each report to IT, Electrical, Plumbing or Hostel Administration.</p></div></div>
+<div class="screen"><div class="line"><b>Student walkthrough</b><small>02:00 &nbsp; / &nbsp; LOCAL DEMO</small></div>
+<video controls playsinline preload="metadata" poster="cover.jpg" src="tour.mp4" aria-label="Captioned GIKFix screen recording"></video>
+<div class="chapters"></div></div>
+<p>Follow a student in Hostel 8, Room 214 from registration through two reports, a chat with the Concierge and the Stats dashboard. The tour uses sample tickets and local tools. The 96.4% SLA figure is a fixed demo value.</p>
+<section><h2>From a report to a repair</h2>
+<div class="grid">
+<article><h3>Chat and reporting</h3><p>Ask the Concierge for a ticket update, describe a new issue or attach a photo. Review the draft before sending it to maintenance.</p></article>
+<article><h3>Routing and dispatch</h3><p>The classifier selects a department. Urgency, impact, location and hazards determine priority. A sparking socket gets a one-hour response target.</p></article>
+<article><h3>Tracking and feedback</h3><p>Technicians update work orders and record repairs. Reporters can follow the history, rate the work or reopen a ticket.</p></article>
+</div></section>
+<section><h2>How the assistant works</h2><div class="grid">
+<article><h3>Subagents</h3><p>The orchestrator selects Concierge for questions, Complaint Writer for escalation and Vision Triage for photos.</p></article>
+<article><h3>Tool calling</h3><p>Nine tools classify, prioritize, search guides, look up tickets, list workers, calculate analytics, create tickets, detect objects and run skills.</p></article>
+<article><h3>Model Context Protocol</h3><p>The MCP server exposes tools, resources and prompts over JSON-RPC via HTTP or standard input and output. The tour shows initialization and an analytics call.</p></article>
+<article><h3>RAG pipeline</h3><p>GIKFix splits campus guides, policies, skills and past solutions into overlapping passages. TF-IDF and cosine similarity rank passages for retrieval. When enabled, Gemini uses the retrieved context to draft a reply.</p></article>
+<article><h3>Skills</h3><p>Six Markdown guides cover Wi-Fi, electrical hazards, geysers, lockouts, vision inspection and ticket escalation. The demo runs the electrical skill on a sparking socket.</p></article>
+<article><h3>Models and technology</h3><p>Python and SQLite power a JavaScript, HTML and CSS interface. Multinomial Naive Bayes routes reports locally. Optional integrations include YOLO11n for photos and Gemini 3.8 Flash for generation. In this local demo, the student supplies the photo details manually and the Concierge uses local tools.</p></article>
+</div></section></main>
+<footer><small>PROJECT TEAM</small><div class="team"><div>Muhammad Sudais Khan · Lead</div><div>Muhammad Abdullah Saleem</div><div>Ezaan Ul Hassan</div></div></footer>
+<script>
+if(location.hostname.endsWith('.github.io'))document.querySelector('#repo').href='https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]
+const video=document.querySelector('video')
+for(const [s,label] of [[0, 'Account'], [12.0, 'Written report'], [29.4, 'Photo report'], [54.2, 'Chat'], [75.8, 'Subagents'], [81.5, 'RAG'], [86.9, 'Tool calling'], [92.2, 'MCP'], [97.6, 'Analytics'], [103.0, 'Skills'], [110.8, 'Stats']]){
+const b=document.createElement('button')
+b.innerHTML='<time>'+Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+'</time>'+label
+b.onclick=()=>{video.currentTime=s;video.play()}
+document.querySelector('.chapters').append(b)
+}
+</script></html>
+
