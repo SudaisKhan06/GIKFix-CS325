@@ -28,7 +28,7 @@ def main():
 
     print("\n" + "=" * 65)
     print("   GIKFix: AI-Powered Smart Campus Maintenance for GIKI")
-    print("   CS325 Software Engineering Assignment 2 Implementation")
+    print("   CS325 Software Engineering Project Implementation")
     print("   Team: Muhammad Sudais Khan (2024471), Abdullah Saleem, Ezaan Ul Hassan")
     print("=" * 65)
 

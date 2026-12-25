@@ -1,7 +1,7 @@
 # GIKFix: Smart Campus Maintenance & Complaint Resolution System
 
 **Course:** CS325 Software Engineering  
-**Project:** Assignment 2 — AI-Powered Campus Maintenance & Complaint Resolution for GIKI  
+**Project:** CS325 Project — AI-Powered Campus Maintenance & Complaint Resolution for GIKI  
 **Team Members:**
 - **Muhammad Sudais Khan (Team Lead)** — Reg. No. 2024471
 - **Muhammad Abdullah Saleem** — Reg. No. 2024329
