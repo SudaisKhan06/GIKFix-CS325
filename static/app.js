@@ -1116,6 +1116,7 @@ function processImgFlowFile(file) {
 }
 
 function renderImgFlowPreview() {
+  document.getElementById("visionBoxes").replaceChildren();
   if (!imgFlowFileState) return;
   document.getElementById("imgFlowPreviewImg").src = imgFlowFileState.dataUrl;
   document.getElementById("imgFlowMetaText").textContent =
@@ -1135,8 +1136,28 @@ function clearImgFlowPhoto() {
     "Attach a photo on the left to automatically analyze the issue and pre-fill ticket details.";
 }
 
+function showVisionBoxes(detections) {
+  const layer = document.getElementById("visionBoxes");
+  layer.replaceChildren();
+  for (const det of detections.slice(0, 6)) {
+    if (!Array.isArray(det.bbox_norm) || det.bbox_norm.length !== 4 || !det.bbox_norm.every(Number.isFinite)) continue;
+    const [x, y, x2, y2] = det.bbox_norm.map(v => Math.max(0, Math.min(1, v)));
+    if (x2 <= x || y2 <= y) continue;
+    const box = document.createElement("div");
+    box.className = "vision-box";
+    Object.assign(box.style, {left: x*100+"%", top: y*100+"%", width: (x2-x)*100+"%", height: (y2-y)*100+"%"});
+    const label = document.createElement("span");
+    label.textContent = det.label.replaceAll("_", " ") + "  " + Math.round(det.confidence * 100) + "%";
+    label.style.top = y > 0.14 ? "-28px" : "0";
+    box.append(label);
+    layer.append(box);
+  }
+}
+
 async function runImageFlowVisionAnalysis() {
   if (!imgFlowFileState) return;
+  const photo = imgFlowFileState;
+  showVisionBoxes([]);
   const badge = document.getElementById("imgVisionConfBadge");
   const body = document.getElementById("imgVisionPanelBody");
   badge.innerHTML = `<span class="spinner-inline"></span> Analyzing...`;
@@ -1153,6 +1174,7 @@ async function runImageFlowVisionAnalysis() {
         message: `${existingTitle} ${existingDesc}`.trim() || "Analyze this campus maintenance fault photo."
       })
     });
+    if (photo !== imgFlowFileState) return;
     imgFlowVisionResult = res;
 
     const dept = res.routing?.department || res.ticket_data?.department || "Electrical";
@@ -1161,6 +1183,9 @@ async function runImageFlowVisionAnalysis() {
     badge.textContent = `${dept} • ${conf}%`;
 
     const dets = (res.vision && res.vision.detections) || [];
+    showVisionBoxes(dets);
+    if (dets.length) badge.textContent = "YOLO • " + Math.round(dets[0].confidence * 100) + "%";
+    else if (res.vision?.status === "ok") badge.textContent = "YOLO • No detection";
     const detsHtml = dets.length
       ? dets.slice(0, 6).map(d => `<span class="detection-chip">${escapeHtml(d.label)} ${Math.round(d.confidence * 100)}%</span>`).join("")
       : `<span style="color: var(--text-dim);">${escapeHtml(res.vision?.summary || "Visual inspection complete")}</span>`;
@@ -1196,6 +1221,7 @@ async function runImageFlowVisionAnalysis() {
     }
     showToast(fp ? `Detected '${fp.fault_class}' — formal complaint auto-filled!` : "Photo analyzed! Review the AI-assisted fields & location, then dispatch.", "amber");
   } catch (err) {
+    if (photo !== imgFlowFileState) return;
     badge.textContent = "Manual Mode";
     body.innerHTML = `<span style="color: var(--text-muted);">Vision analysis unavailable; your photo is still validated and attached for manual submission.</span>`;
   }

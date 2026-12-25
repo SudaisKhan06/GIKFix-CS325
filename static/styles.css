@@ -1525,6 +1525,34 @@ textarea.form-control {
   box-shadow: var(--shadow-sm);
 }
 
+.vision-preview {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+.vision-preview .vision-box {
+  position: absolute;
+  border: 3px solid #00eab5;
+  box-shadow: 0 0 0 1px #003628;
+  pointer-events: none;
+}
+.vision-box span {
+  position: absolute;
+  left: -3px;
+  padding: 4px 8px;
+  background: #003628;
+  color: #fff;
+  white-space: nowrap;
+  font: bold 14px/1.3 "Segoe UI", sans-serif;
+}
+.image-preview-stage .vision-preview img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 290px;
+  display: block;
+}
 .image-preview-stage img {
   width: 100%;
   max-height: 290px;

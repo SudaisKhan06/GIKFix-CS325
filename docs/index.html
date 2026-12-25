@@ -8,7 +8,7 @@
 <main><div class="hero"><div><small>CS325 &nbsp; / &nbsp; SOFTWARE ENGINEERING</small><h1>GIK<span>Fix</span></h1></div>
 <div><h2>Campus maintenance at GIKI</h2><p>Students and staff can report a fault, try a suggested fix and track the repair. GIKFix routes each report to IT, Electrical, Plumbing or Hostel Administration.</p></div></div>
 <div class="screen"><div class="line"><b>Student walkthrough</b><small>02:00 &nbsp; / &nbsp; LOCAL DEMO</small></div>
-<video controls playsinline preload="metadata" poster="cover.jpg" src="tour.mp4" aria-label="Captioned GIKFix screen recording"></video>
+<video controls playsinline preload="metadata" poster="cover.jpg" src="tour.mp4?v=yolo" aria-label="Captioned GIKFix screen recording"></video>
 <div class="chapters"></div></div>
 <p>Follow a student in Hostel 8, Room 214 from registration through two reports, a chat with the Concierge and the Stats dashboard. The tour uses sample tickets and local tools. The 96.4% SLA figure is a fixed demo value.</p>
 <section><h2>From a report to a repair</h2>
@@ -23,13 +23,13 @@
 <article><h3>Model Context Protocol</h3><p>The MCP server exposes tools, resources and prompts over JSON-RPC via HTTP or standard input and output. The tour shows initialization and an analytics call.</p></article>
 <article><h3>RAG pipeline</h3><p>GIKFix splits campus guides, policies, skills and past solutions into overlapping passages. TF-IDF and cosine similarity rank passages for retrieval. When enabled, Gemini uses the retrieved context to draft a reply.</p></article>
 <article><h3>Skills</h3><p>Six Markdown guides cover Wi-Fi, electrical hazards, geysers, lockouts, vision inspection and ticket escalation. The demo runs the electrical skill on a sparking socket.</p></article>
-<article><h3>Models and technology</h3><p>Python and SQLite power a JavaScript, HTML and CSS interface. Multinomial Naive Bayes routes reports locally. Optional integrations include YOLO11n for photos and Gemini 3.8 Flash for generation. In this local demo, the student supplies the photo details manually and the Concierge uses local tools.</p></article>
+<article><h3>Models and technology</h3><p>Python and SQLite power a JavaScript, HTML and CSS interface. Multinomial Naive Bayes routes reports locally. YOLO11n detects a burning socket in the illustrated sample with 98% confidence. The real photo falls below the detection threshold, so the student reviews it manually. The Concierge uses local tools. Gemini 3.8 Flash is optional.</p></article>
 </div></section></main>
 <footer><small>PROJECT TEAM</small><div class="team"><div>Muhammad Sudais Khan · Lead</div><div>Muhammad Abdullah Saleem</div><div>Ezaan Ul Hassan</div></div></footer>
 <script>
 if(location.hostname.endsWith('.github.io'))document.querySelector('#repo').href='https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]
 const video=document.querySelector('video')
-for(const [s,label] of [[0, 'Account'], [12.0, 'Written report'], [29.4, 'Photo report'], [54.2, 'Chat'], [75.8, 'Subagents'], [81.5, 'RAG'], [86.9, 'Tool calling'], [92.2, 'MCP'], [97.6, 'Analytics'], [103.0, 'Skills'], [110.8, 'Stats']]){
+for(const [s,label] of [[0, 'Account'], [12.0, 'Written report'], [30, 'YOLO detection'], [38, 'Photo report'], [54.2, 'Chat'], [75.8, 'Subagents'], [81.5, 'RAG'], [86.9, 'Tool calling'], [92.2, 'MCP'], [97.6, 'Analytics'], [103.0, 'Skills'], [110.8, 'Stats']]){
 const b=document.createElement('button')
 b.innerHTML='<time>'+Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+'</time>'+label
 b.onclick=()=>{video.currentTime=s;video.play()}

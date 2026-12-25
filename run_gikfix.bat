@@ -1,6 +1,8 @@
 @echo off
 title GIKFix - Smart Campus Maintenance System
 cd /d "%~dp0"
+if exist "..\.vision\Scripts\python.exe" set "PATH=%~dp0..\.vision\Scripts;%PATH%"
+if exist ".venv\Scripts\python.exe" set "PATH=%~dp0.venv\Scripts;%PATH%"
 
 echo =====================================================================
 echo    GIKFix: AI-Powered Smart Campus Maintenance for GIKI

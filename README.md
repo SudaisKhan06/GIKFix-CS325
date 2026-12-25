@@ -11,7 +11,17 @@
 
 [Watch the two-minute student walkthrough](https://sudaiskhan06.github.io/GIKFix-CS325/)
 
-Run `python run.py` and visit http://127.0.0.1:8000. Keep the seeded demo server on localhost.
+For local YOLO detection on Windows, run these commands in the project folder.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-vision.txt
+.\.venv\Scripts\python.exe run.py
+```
+
+The Windows launcher also recognizes the local environment. The included YOLO11n checkpoint was trained on synthetic fault illustrations. It detected the illustrated burning socket at 97.85% confidence. No class cleared the 25% threshold for the real socket photograph. Review predictions and correct details before dispatch. A missed detection does not establish safety.
+
+For the core app without vision dependencies, run `python run.py` and visit http://127.0.0.1:8000. Keep the seeded demo server on localhost.
 
 1. Create a student account and choose a hostel and room. The video uses Hostel 8, Room 214.
 2. Open **Submit Complaint**, choose IT & Network, and write a request about repeated Wi-Fi disconnections. Submit and note your ticket code.
